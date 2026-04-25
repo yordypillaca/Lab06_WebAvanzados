@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media - Post</title>
+  <!-- Importar Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <!-- Iconos de Google -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #ffffff;
+      --text: #263238;
+      --muted: rgba(38, 50, 56, .75);
+      --radius: 16px;
+    }
+    body { color: var(--text); }
+    .page { padding: 18px 0 56px 0; }
+
+    .topbar {
+      background: linear-gradient(135deg, #00695c 0%, #00897b 55%, #00acc1 100%);
+    }
+    .topbar .brand-logo { font-weight: 700; letter-spacing: .2px; }
+
+    .header {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .subtitle { margin-top: 4px; color: var(--muted); }
+
+    .post-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .post-card .media {
+      height: 220px;
+      background: #eceff1;
+    }
+    .post-card .media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .post-card .content { padding: 18px 18px 6px 18px; }
+    .post-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .author {
+      color: var(--muted);
+      font-size: .95rem;
+      margin: 8px 0 0 0;
+    }
+    .post-text {
+      margin: 12px 0 0 0;
+      color: rgba(38, 50, 56, .9);
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .chips-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      margin: 0;
+      background: rgba(0, 137, 123, .12);
+      color: #00695c;
+      font-weight: 600;
+    }
+    .actions {
+      padding: 10px 10px 12px 10px;
+      border-top: 1px solid rgba(0,0,0,.06);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .icon-btn { border-radius: 12px; }
+    .empty { border-radius: var(--radius); }
+  </style>
+</head>
+<body class="grey lighten-4">
+
+  <!-- Navbar -->
+  <nav class="topbar">
+    <div class="nav-wrapper">
+      <div class="container">
+        <a href="/" class="brand-logo">Social Media</a>
+        <ul class="right">
+          <li><a href="/posts/new"><i class="material-icons left">add</i>Nuevo Post</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container page">
+    <div class="header">
+      <div>
+        <h4 style="margin: 0;">Posts</h4>
+        <div class="subtitle">Lista de publicaciones de todos los usuarios.</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap: wrap;">
+        <a href="/" class="btn-flat"><i class="material-icons left">home</i>Home</a>
+        <a href="/posts/new" class="btn waves-effect waves-light teal">
+          <i class="material-icons left">add</i>Nuevo
+        </a>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top: 16px;">
+      <% if (!posts || posts.length === 0) { %>
+        <div class="col s12">
+          <div class="card-panel yellow lighten-4 empty">
+            <strong>Sin posts.</strong> Crea tu primera publicación con el botón “Nuevo Post”.
+          </div>
+        </div>
+      <% } %>
+
+      <% (posts || []).forEach((post) => { %>
+        <div class="col s12 m6 l4">
+          <div class="card post-card z-depth-1">
+            <div class="media">
+              <img src="<%= post.imageUrl || 'https://media.istockphoto.com/id/627795510/photo/example.jpg?s=612x612&w=0&k=20&c=lpUf5rjPVd6Kl_M6heqC8sUncR4FLmtsRzeYdTr5X_I=' %>" alt="Imagen del post">
+            </div>
+
+            <div class="content">
+              <h5 class="post-title"><%= post.title %></h5>
+
+              <div class="author">
+                <i class="material-icons tiny" style="vertical-align: -2px;">person</i>
+                <%= post.user ? (post.user.name + ' ' + (post.user.lastName || '')) : 'Sin autor' %>
+              </div>
+
+              <p class="post-text"><%= post.content %></p>
+
+              <% if ((post.hashtags || []).length > 0) { %>
+                <div class="chips-wrap">
+                  <% (post.hashtags || []).forEach((h) => { %>
+                    <span class="chip">#<%= h.replace(/^#/, '') %></span>
+                  <% }) %>
+                </div>
+              <% } %>
+            </div>
+
+            <div class="actions">
+              <a href="/posts/<%= post._id %>/edit" class="btn-flat icon-btn" title="Editar">
+                <i class="material-icons teal-text">edit</i>
+              </a>
+              <form method="POST" action="/posts/<%= post._id %>/delete" style="display:inline;">
+                <button type="submit" class="btn-flat icon-btn" title="Eliminar" onclick="return confirm('¿Eliminar este post?')">
+                  <i class="material-icons red-text">delete</i>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- Importar Materialize JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
+

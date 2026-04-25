@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editar Post</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    .topbar {
+      background: linear-gradient(135deg, #00695c 0%, #00897b 55%, #00acc1 100%);
+    }
+    .page { padding: 18px 0 56px 0; }
+    .panel { border-radius: 18px; overflow: hidden; }
+    .panel .card-content { padding: 24px; }
+    .helper { margin-top: 6px; opacity: .8; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 992px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+      .span-2 { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body class="grey lighten-4">
+
+  <nav>
+    <div class="nav-wrapper topbar">
+      <div class="container">
+        <a href="/posts" class="brand-logo">Posts</a>
+        <ul class="right">
+          <li><a href="/"><i class="material-icons left">home</i>Home</a></li>
+          <li><a href="/posts"><i class="material-icons left">dynamic_feed</i>Lista</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container page">
+    <div class="row">
+      <div class="col s12">
+        <h4 style="margin: 0;">Editar Post</h4>
+        <div class="helper">Actualiza los campos y guarda los cambios.</div>
+      </div>
+    </div>
+
+    <div class="card panel z-depth-1">
+      <div class="card-content">
+        <span class="card-title" style="font-weight:800;">Formulario</span>
+
+        <form method="POST" action="/posts/<%= post._id %>/update">
+          <div class="grid">
+            <div class="input-field span-2">
+              <select name="userId" required>
+                <% (users || []).forEach((u) => { %>
+                  <option value="<%= u._id %>" <%= post.user && String(post.user._id) === String(u._id) ? 'selected' : '' %>>
+                    <%= u.name %> <%= u.lastName || '' %> - <%= u.email %>
+                  </option>
+                <% }) %>
+              </select>
+              <label>Usuario</label>
+            </div>
+
+            <div class="input-field span-2" style="margin-top: 0;">
+              <input id="title" name="title" type="text" minlength="5" maxlength="30" value="<%= post.title %>" required>
+              <label class="active" for="title">Título</label>
+            </div>
+
+            <div class="input-field span-2" style="margin-top: 0;">
+              <textarea id="content" name="content" class="materialize-textarea" minlength="10" required><%= post.content %></textarea>
+              <label class="active" for="content">Contenido</label>
+            </div>
+
+            <div class="input-field" style="margin-top: 0;">
+              <input id="hashtags" name="hashtags" type="text" value="<%= (post.hashtags || []).join(', ') %>">
+              <label class="active" for="hashtags">Hashtags (coma)</label>
+            </div>
+
+            <div class="input-field" style="margin-top: 0;">
+              <input id="imageUrl" name="imageUrl" type="url" value="<%= post.imageUrl || '' %>">
+              <label class="active" for="imageUrl">Image URL</label>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom: 0;">
+            <div class="col s12" style="display:flex; gap:10px; justify-content:flex-end; flex-wrap: wrap;">
+              <a href="/posts" class="btn-flat">Cancelar</a>
+              <button type="submit" class="btn teal waves-effect waves-light">
+                Actualizar <i class="material-icons right">update</i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var elems = document.querySelectorAll('select');
+      M.FormSelect.init(elems);
+    });
+  </script>
+</body>
+</html>
+

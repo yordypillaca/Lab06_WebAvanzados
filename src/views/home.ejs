@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Media - Home</title>
+  <!-- Materialize CSS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    body {
+      background: radial-gradient(circle at 15% 15%, rgba(0, 172, 193, .18), transparent 55%),
+                  radial-gradient(circle at 85% 25%, rgba(0, 105, 92, .18), transparent 50%),
+                  #f5f7fb;
+      min-height: 100vh;
+    }
+    .topbar {
+      background: linear-gradient(135deg, #00695c 0%, #00897b 55%, #00acc1 100%);
+    }
+    .topbar .brand-logo { font-weight: 800; letter-spacing: .2px; }
+    .hero {
+      padding: 48px 0 64px 0;
+    }
+    .panel {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .panel-inner {
+      padding: 28px;
+    }
+    .kpi {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .kpi .box {
+      border-radius: 14px;
+      padding: 14px;
+      background: rgba(0, 137, 123, .08);
+    }
+    .kpi .label {
+      font-size: .9rem;
+      opacity: .8;
+    }
+    .kpi .value {
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="nav-wrapper">
+      <div class="container">
+        <a href="/" class="brand-logo">Social Media</a>
+        <ul id="nav-mobile" class="right">
+          <li><a href="/posts"><i class="material-icons left">dynamic_feed</i>Posts</a></li>
+          <li><a href="/posts/new"><i class="material-icons left">add</i>Nuevo</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container hero">
+    <div class="row">
+      <div class="col s12 l10 offset-l1">
+        <div class="panel z-depth-1">
+          <div class="panel-inner">
+            <div class="row" style="margin-bottom: 0;">
+              <div class="col s12 m7">
+                <h4 style="margin: 0 0 10px 0; font-weight: 900;">Bienvenido</h4>
+                <div style="opacity: .85; font-size: 1.05rem;">
+                  Administra publicaciones, crea nuevos posts y edita contenido desde la web.
+                </div>
+
+                <div style="margin-top: 18px; display:flex; gap:10px; flex-wrap: wrap;">
+                  <a href="/posts" class="btn waves-effect waves-light teal">
+                    <i class="material-icons left">dynamic_feed</i>Ver Posts
+                  </a>
+                  <a href="/posts/new" class="btn waves-effect waves-light blue-grey darken-1">
+                    <i class="material-icons left">add</i>Nuevo Post
+                  </a>
+                </div>
+              </div>
+
+              <div class="col s12 m5" style="margin-top: 14px;">
+                <div class="kpi">
+                  <div class="box">
+                    <div class="label">CRUD</div>
+                    <div class="value">Posts</div>
+                  </div>
+                  <div class="box" style="background: rgba(0, 172, 193, .10);">
+                    <div class="label">Base de datos</div>
+                    <div class="value">MongoDB</div>
+                  </div>
+                  <div class="box" style="background: rgba(38, 50, 56, .08);">
+                    <div class="label">Backend</div>
+                    <div class="value">Node + Express</div>
+                  </div>
+                  <div class="box" style="background: rgba(0, 105, 92, .10);">
+                    <div class="label">Vistas</div>
+                    <div class="value">EJS</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Materialize JS + icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>
+
